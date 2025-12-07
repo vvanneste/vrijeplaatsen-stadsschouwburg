@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Vrije plaatsen Stadsschouwburg</title>
+<style>
+body {
+    background:#222;
+    color:#fff;
+    font-family:Arial, sans-serif;
+    text-align:center;
+    padding-top:120px;
+}
+#label { font-size:48px; opacity:0.8; }
+#aantal { font-size:160px; font-weight:bold; color:#00ff88; }
+</style>
+</head>
+<body>
+
+<div id="label">Vrije plaatsen Stadsschouwburg</div>
+<div id="aantal">...</div>
+
+<script>
+async function update() {
+    try {
+        const r = await fetch("https://www.sint-niklaas.be/sites/default/files/parkings.json");
+        const data = await r.json();
+
+        const p = data.parkings.find(x => 
+            x.naam.toLowerCase().includes("stadsschouwburg")
+        );
+
+        document.getElementById("aantal").textContent =
+            p ? p.vrije_plaatsen : "N/A";
+    } catch(e) {
+        document.getElementById("aantal").textContent = "ERR";
+    }
+}
+
+update();
+setInterval(update, 60000);
+</script>
+
+</body>
+</html>
